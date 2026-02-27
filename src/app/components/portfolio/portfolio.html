@@ -1,0 +1,38 @@
+<div class="slider-container">
+    <button (click)="previous()"><</button>
+
+    <div class="project">
+        <h2>Projetos</h2>      
+
+        <div class="links">
+            @if(projects[currentIndex].mediaType == "image")
+            {
+                <img [src]="projects[currentIndex].mediaUrl" alt="">
+            }
+            @else if (projects[currentIndex].mediaType == "video") 
+            {
+                <video [src]="projects[currentIndex].mediaUrl" autoplay loop muted controls></video>
+            }
+        </div>
+
+        <h3>{{projects[currentIndex].title}}</h3>
+        <p>{{projects[currentIndex].description}}</p>
+
+        <a [href]="projects[currentIndex].githubUrl">Ver Repositório no GitHub</a>
+        
+        @if(projects[currentIndex].siteUrl != null)
+        {
+            <a [href]="projects[currentIndex].siteUrl">Acesse o site</a>
+        }      
+    </div>
+
+    <button (click)="next()">></button>
+</div>
+
+<div class="dots-container">
+    @for(item of projects; track item.title; let i = $index){
+        <span (click)="goToProject(i)" [class.selected]="currentIndex == i"></span>
+    }
+</div>
+
+

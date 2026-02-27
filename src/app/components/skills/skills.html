@@ -1,0 +1,13 @@
+<h2>Habilidades:</h2>
+<div class="grid">
+    @for(item of hardSkills; track item.Category)
+    {
+        <div class="card">
+            <h3>{{item.Category}}</h3>
+            @for(skill of item.Technologies; track skill)
+            {
+                <p>{{skill}}</p>
+            }    
+        </div>    
+    }
+</div>
